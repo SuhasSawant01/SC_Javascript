@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <Script>
+        let units =prompt("Enter Unit Consumption : ");
+        let bill = 0;
+
+        if (units > 0 && units <=50 ){
+            bill = units*3;
+            console.log("Electricity bill is : "+ bill);
+        }else if(units > 50 && units <=100 ){
+            bill = units*5;
+            console.log("Electricity bill is : "+ bill);
+        }else if(units > 100 && units <=150 ){
+            bill = units*7;
+            console.log("Electricity bill is : "+ bill);            
+        }else{
+            bill = units*9;
+            console.log("Electricity bill is : "+ bill);              
+        }
+    </Script>
+</body>
+</html>

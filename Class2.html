@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area of Rectangle using Class</title>
+</head>
+<body>
+
+    <h2>Calculate Area of Rectangle</h2>
+
+    <script>
+        class Rectangle {
+            constructor(length, width) {
+                this.length = length;
+                this.width = width;
+            }
+
+            area() {
+                return this.length * this.width;
+            }
+        }
+
+        let l =prompt("Enter length : ");
+        let b =prompt("Enter Breadth : ");
+
+        let rect = new Rectangle(l, b);
+
+        document.write("Length = " + rect.length + "<br>");
+        document.write("Width = " + rect.width + "<br>");
+        document.write("Area of Rectangle = " + rect.area());
+    </script>
+
+</body>
+</html>

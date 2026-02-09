@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Account</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input, button {
+            margin: 5px 0;
+            padding: 6px;
+        }
+        .box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Bank Account System</h2>
+
+<div class="box">
+    <p><strong>Account Details</strong></p>
+    <p id="details"></p>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+    <br>
+    <button onclick="depositMoney()">Deposit</button>
+    <button onclick="withdrawMoney()">Withdraw</button>
+</div>
+
+<script>
+    class BankAccount {
+        constructor(name, accNumber, balance) {
+            this.accountHolderName = name;
+            this.accountNumber = accNumber;
+            this.balance = balance;
+        }
+
+        deposit(amount) {
+            if (amount > 0) {
+                this.balance += amount;
+                alert("Amount deposited successfully");
+            } else {
+                alert("Enter a valid amount");
+            }
+        }
+
+        withdraw(amount) {
+            if (amount > 0 && amount <= this.balance) {
+                this.balance -= amount;
+                alert("Amount withdrawn successfully");
+            } else {
+                alert("Invalid amount or insufficient balance");
+            }
+        }
+
+        displayAccount() {
+            document.getElementById("details").innerHTML =
+                "Account Holder: " + this.accountHolderName + "<br>" +
+                "Account Number: " + this.accountNumber + "<br>" +
+                "Balance: ₹" + this.balance;
+        }
+    }
+
+    let account = new BankAccount("Suhas Sawant", "1234567890", 5000);
+
+    account.displayAccount();
+
+    function depositMoney() {
+        let amt = Number(document.getElementById("amount").value);
+        account.deposit(amt);
+        account.displayAccount();
+    }
+
+    function withdrawMoney() {
+        let amt = Number(document.getElementById("amount").value);
+        account.withdraw(amt);
+        account.displayAccount();
+    }
+</script>
+
+</body>
+</html>
